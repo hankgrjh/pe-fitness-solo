@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="體適能檢測" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>國中體適能數位檢測系統（教師個人免後台版）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
+    button { cursor: pointer; border: none; background: transparent; font-family: inherit; color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .hidden { display: none !important; }
+    .max-w-7xl { max-width: 1200px; width: 100%; margin-left: auto; margin-right: auto; }
+    .max-w-sm { max-width: 24rem; width: 100%; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-end { align-items: flex-end; }
+    .items-baseline { align-items: baseline; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .shrink-0 { flex-shrink: 0; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; }
+      .sm\:text-sm { font-size: 0.875rem; }
+      .sm\:text-base { font-size: 1rem; }
+      .sm\:text-5xl { font-size: 3rem; }
+      .sm\:inline { display: inline; }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .md\:inline-block { display: inline-block; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    .col-span-full { grid-column: 1 / -1; }
+    header {
+      background: linear-gradient(90deg, #0f172a 0%, #1e293b 50%, #1e1b4b 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .glass-card, .bg-white { background-color: #ffffff; }
+    .bg-slate-900 { background-color: #0f172a; color: #ffffff; }
+    .bg-slate-50, .bg-slate-50\/80, .bg-slate-50\/60 { background-color: #f8fafc; }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .bg-slate-200 { background-color: #e2e8f0; }
+    .bg-slate-700 { background-color: #334155; }
+    .bg-sky-600, .from-sky-600 { background: linear-gradient(90deg, #0284c7, #2563eb); color: #ffffff; }
+    .bg-sky-500 { background-color: #0ea5e9; color: #ffffff; }
+    .bg-emerald-500 { background-color: #10b981; color: #ffffff; }
+    .bg-emerald-600 { background-color: #059669; color: #ffffff; }
+    .bg-emerald-200 { background-color: #a7f3d0; }
+    .bg-indigo-600 { background-color: #4f46e5; color: #ffffff; }
+    .bg-amber-500 { background-color: #f59e0b; color: #ffffff; }
+    .bg-amber-200 { background-color: #fde68a; }
+    .bg-amber-50 { background-color: #fffbeb; }
+    .bg-emerald-50 { background-color: #ecfdf5; }
+    .bg-sky-50 { background-color: #f0f9ff; }
+    .bg-pink-100 { background-color: #fce7f3; }
+    .bg-sky-100 { background-color: #e0f2fe; }
+    .bg-amber-100 { background-color: #fef3c7; }
+    .bg-orange-100 { background-color: #ffedd5; }
+    .bg-red-100 { background-color: #fee2e2; }
+    .bg-red-50 { background-color: #fef2f2; }
+    .text-white { color: #ffffff; }
+    .text-slate-200 { color: #e2e8f0; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-800 { color: #1e293b; }
+    .text-slate-900 { color: #0f172a; }
+    .text-emerald-600 { color: #059669; }
+    .text-emerald-700 { color: #047857; }
+    .text-emerald-300 { color: #6ee7b7; }
+    .text-sky-600 { color: #0284c7; }
+    .text-sky-700 { color: #0369a1; }
+    .text-sky-400 { color: #38bdf8; }
+    .text-sky-300 { color: #7dd3fc; }
+    .text-pink-300 { color: #f9a8d4; }
+    .text-amber-600 { color: #d97706; }
+    .text-amber-800 { color: #92400e; }
+    .text-pink-700 { color: #be185d; }
+    .text-red-700 { color: #b91c1c; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-3\.5 { padding-top: 0.875rem; }
+    .pt-4 { padding-top: 1rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-auto { margin-top: auto; }
+    .my-2 { margin-top: 0.5rem; margin-bottom: 0.5rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid #e2e8f0; }
+    .border-2 { border: 2px solid #e2e8f0; }
+    .border-t { border-top: 1px solid #e2e8f0; }
+    .border-b { border-bottom: 1px solid #e2e8f0; }
+    .border-slate-200 { border-color: #e2e8f0; }
+    .border-slate-300 { border-color: #cbd5e1; }
+    .border-emerald-500 { border-color: #10b981; }
+    .border-amber-500 { border-color: #f59e0b; }
+    .border-sky-200 { border-color: #bae6fd; }
+    .border-red-200 { border-color: #fecaca; }
+    .ring-2 { box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.35); }
+    .ring-emerald-400 { box-shadow: 0 0 0 2px #34d399; }
+    .ring-amber-400 { box-shadow: 0 0 0 2px #fbbf24; }
+    .sticky { position: sticky; }
+    .top-0 { top: 0; }
+    .shadow-sm { box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    .shadow { box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .shadow-md { box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .shadow-lg { box-shadow: 0 10px 25px rgba(15,23,42,0.14); }
+    .shadow-2xl { box-shadow: 0 20px 40px rgba(15,23,42,0.22); }
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-base { font-size: 1rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .text-4xl { font-size: 2.25rem; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .overflow-hidden { overflow: hidden; }
+    .max-h-64 { max-height: 16rem; }
+    .w-full { width: 100%; }
+    .w-16 { width: 4.25rem; }
+    .w-24 { width: 6rem; }
+    .w-7 { width: 1.75rem; }
+    .h-7 { height: 1.75rem; }
+    .h-2 { height: 0.5rem; }
+    .h-full { height: 100%; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .cursor-pointer { cursor: pointer; }
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .bottom-5 { bottom: 1.25rem; }
+    .right-5 { right: 1.25rem; }
+    .z-50 { z-index: 50; }
+    .bg-black\/60 { background-color: rgba(0,0,0,0.6); }
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      background-color: #ffffff;
+      color: #1e293b;
+      min-height: 42px;
+      -webkit-appearance: none;
+    }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23475569' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.65rem center;
+      padding-right: 2rem;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #e2e8f0; }
+    .sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 10;
+      background-color: #ffffff;
+      box-shadow: 2px 0 6px rgba(15, 23, 42, 0.06);
+    }
+    thead .sticky-col {
+      background-color: #f1f5f9;
+      z-index: 20;
+    }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .tablet-scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .lap-card {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      min-height: 116px;
+    }
+    .lap-card:active { transform: scale(0.96); }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    input[type="number"]::-webkit-inner-spin-button { opacity: 1; }
+    .score-input {
+      width: 4.75rem;
+      min-height: 42px;
+      font-size: 16px;
+      font-weight: 600;
+      text-align: center;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.65rem;
+      background-color: #f8fafc;
+      padding: 0.4rem 0.35rem;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .score-input:focus {
+      background-color: #ffffff;
+      border-color: #0284c7;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
+    }
+    .score-input-wide { width: 6.25rem; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800 antialiased">
+
+  <!-- 頂部導覽列（現代運動科技漸層風格） -->
+  <header class="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg sticky top-0 z-40 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="bg-gradient-to-br from-emerald-400 to-teal-600 p-2.5 rounded-xl shadow-md shadow-emerald-500/20 shrink-0">
+          <i data-lucide="activity" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-wide">國中體適能數位檢測系統</h1>
+            <span class="hidden md:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">免後台隨身版</span>
+          </div>
+          <p class="text-[11px] text-slate-300 mt-0.5">113 教育部新制常模（12～15歲）｜ 單機離線可用・一鍵寄給自己</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 flex items-center gap-1.5 font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> 本機自動存檔
+        </span>
+        <button onclick="openQrModal()" class="bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl border border-white/15 flex items-center gap-1.5 transition">
+          <i data-lucide="qr-code" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">分享</span>
+        </button>
+        <span id="versionBadge" class="bg-sky-500/20 text-sky-300 text-xs font-mono font-bold px-2.5 py-1 rounded-lg border border-sky-400/40">
+          v-7
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 老師身份與班級控制台（懸浮圓角卡片） -->
+  <section class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4">
+    <div class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-3.5 sm:p-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">學年度</label>
+          <select id="selectYear" onchange="onYearChange()" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm font-medium bg-slate-50/80 focus:bg-white focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none transition">
+            <option value="115學年度">115學年度</option>
+            <option value="116學年度">116學年度</option>
+            <option value="117學年度">117學年度</option>
+            <option value="118學年度">118學年度</option>
+            <option value="119學年度">119學年度</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">當下測驗班級</label>
+          <select id="selectClass" onchange="onClassChange()" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-800 bg-slate-50/80 focus:bg-white focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none transition">
+            <option value="">-- 請先匯入班級名單 --</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">老師姓名</label>
+          <input id="teacherName" type="text" placeholder="例：陳老師" onchange="saveTeacherProfile()" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm bg-slate-50/80 focus:bg-white focus:ring-2 focus:ring-sky-500 outline-none transition" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">我的 Email（收報告用）</label>
+          <input id="teacherEmail" type="email" placeholder="teacher@school.edu.tw" onchange="saveTeacherProfile()" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm bg-slate-50/80 focus:bg-white focus:ring-2 focus:ring-sky-500 outline-none transition" />
+        </div>
+        <div class="flex gap-2">
+          <button onclick="exportBackupJson()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs py-2.5 px-3 rounded-xl border border-slate-200 flex items-center justify-center gap-1.5 transition" title="下載所有班級與成績備份檔">
+            <i data-lucide="download" class="w-4 h-4 text-slate-600"></i> 備份
+          </button>
+          <label class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs py-2.5 px-3 rounded-xl border border-slate-200 flex items-center justify-center gap-1.5 cursor-pointer transition" title="從 JSON 備份檔還原">
+            <i data-lucide="upload" class="w-4 h-4 text-slate-600"></i> 還原
+            <input type="file" accept=".json" onchange="importBackupJson(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主功能分頁導覽（膠囊分段控制） -->
+  <nav class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-3.5">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white/80 backdrop-blur p-1.5 rounded-2xl shadow-sm border border-slate-200/80">
+      <button onclick="switchTab('station')" id="tabBtn-station" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-sky-600 to-blue-600 text-white shadow-md shadow-sky-500/20 flex items-center justify-center gap-1.5 transition">
+        <i data-lucide="clipboard-edit" class="w-4 h-4"></i> 分站快速輸入
+      </button>
+      <button onclick="switchTab('lap')" id="tabBtn-lap" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 flex items-center justify-center gap-1.5 transition">
+        <i data-lucide="timer" class="w-4 h-4"></i> 200m計圈碼錶
+      </button>
+      <button onclick="switchTab('report')" id="tabBtn-report" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 flex items-center justify-center gap-1.5 transition">
+        <i data-lucide="mail" class="w-4 h-4"></i> 彙整與寄給自己
+      </button>
+      <button onclick="switchTab('roster')" id="tabBtn-roster" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 flex items-center justify-center gap-1.5 transition">
+        <i data-lucide="users" class="w-4 h-4"></i> 匯入班級名單
+      </button>
+    </div>
+  </nav>
+
+  <!-- 主內容區 -->
+  <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 flex-1">
+
+    <!-- ==================== TAB 1: 分站快速輸入 ==================== -->
+    <div id="tab-station" class="space-y-4">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-800">選擇目前測驗站（輸入即自動存檔，支援跨日接力測驗）</h2>
+            <p class="text-xs text-slate-500">資料直接安全儲存在您的裝置瀏覽器中，免登入任何帳號、斷網也能照常測驗。</p>
+          </div>
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button onclick="setStation('all')" data-st="all" class="st-btn whitespace-nowrap shrink-0 bg-sky-600 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full">全部項目</button>
+            <button onclick="setStation('bmi')" data-st="bmi" class="st-btn whitespace-nowrap shrink-0 bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold px-4 py-2 rounded-full">身高體重 (BMI)</button>
+            <button onclick="setStation('jump')" data-st="jump" class="st-btn whitespace-nowrap shrink-0 bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold px-4 py-2 rounded-full">立定跳遠</button>
+            <button onclick="setStation('flex')" data-st="flex" class="st-btn whitespace-nowrap shrink-0 bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold px-4 py-2 rounded-full">坐姿體前彎</button>
+            <button onclick="setStation('curl')" data-st="curl" class="st-btn whitespace-nowrap shrink-0 bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold px-4 py-2 rounded-full">仰臥捲腹 (新制)</button>
+            <button onclick="setStation('pacer')" data-st="pacer" class="st-btn whitespace-nowrap shrink-0 bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold px-4 py-2 rounded-full">漸速折返跑 (PACER)</button>
+          </div>
+        </div>
+
+        <div id="stationEmptyHint" class="text-center py-10 text-slate-400">
+          <i data-lucide="user-plus" class="w-10 h-10 mx-auto mb-2 opacity-60"></i>
+          <p class="text-sm font-medium">目前尚未選擇班級或尚無名單</p>
+          <p class="text-xs mt-1">請至「匯入班級名單」貼上您自己的班級學生名單，或點下方按鈕載入示範班級體驗。</p>
+          <div class="mt-3 flex justify-center gap-2">
+            <button onclick="switchTab('roster')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg">前往匯入名單</button>
+            <button onclick="loadDemoClass()" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-4 py-2 rounded-lg">載入 701 示範班級</button>
+          </div>
+        </div>
+
+        <div id="stationTableWrap" class="hidden tablet-scroll-x">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-xs border-b border-slate-200">
+                <th class="p-3 whitespace-nowrap sticky-col">座號 / 姓名</th>
+                <th class="p-2.5 whitespace-nowrap st-col st-bmi">身高(cm) / 體重(kg)</th>
+                <th class="p-2.5 whitespace-nowrap st-col st-jump">立定跳遠 (1 / 2 次 cm)</th>
+                <th class="p-2.5 whitespace-nowrap st-col st-flex">坐姿體前彎 (1 / 2 次 cm)</th>
+                <th class="p-2.5 whitespace-nowrap st-col st-curl">仰臥捲腹 (次)</th>
+                <th class="p-2.5 whitespace-nowrap st-col st-pacer">漸速折返跑 (趟)</th>
+                <th class="p-2.5 whitespace-nowrap st-col st-all">800/1600m 跑走</th>
+              </tr>
+            </thead>
+            <tbody id="stationTbody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: 200m 操場防錯計圈碼錶 ==================== -->
+    <div id="tab-lap" class="hidden space-y-4">
+      <div class="bg-slate-900 text-white rounded-xl p-4 sm:p-5 shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-sky-400 font-bold">200 公尺操場專用防錯計圈碼錶</span>
+            <div id="stopwatchDisplay" class="text-4xl sm:text-5xl font-mono font-extrabold tracking-tight mt-1">00:00.0</div>
+            <p class="text-xs text-slate-300 mt-1">預設規則：女生 800m = <strong class="text-pink-300">4 圈</strong> ｜ 男生 1600m = <strong class="text-sky-300">8 圈</strong>（5秒防連點冷卻）</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnTimerToggle" onclick="toggleStopwatch()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-5 py-3 rounded-xl text-sm sm:text-base flex items-center gap-2 shadow">
+              <i data-lucide="play" class="w-5 h-5"></i> 開始計時
+            </button>
+            <button onclick="resetStopwatch()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-4 py-3 rounded-xl text-sm flex items-center gap-1.5">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i> 重設碼錶
+            </button>
+            <button onclick="applyLapResultsToScores()" class="bg-sky-500 hover:bg-sky-600 text-white font-bold px-4 py-3 rounded-xl text-sm flex items-center gap-1.5 shadow">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i> 寫入完賽成績
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 mt-4 pt-3 border-t border-slate-700 text-xs">
+          <span class="text-slate-400">顯示組別：</span>
+          <button onclick="setLapFilter('all')" id="lapFilter-all" class="px-3 py-1 rounded-full bg-sky-600 text-white font-bold">全部學生</button>
+          <button onclick="setLapFilter('男')" id="lapFilter-男" class="px-3 py-1 rounded-full bg-slate-700 text-slate-200 font-bold">僅男生 (1600m / 8圈)</button>
+          <button onclick="setLapFilter('女')" id="lapFilter-女" class="px-3 py-1 rounded-full bg-slate-700 text-slate-200 font-bold">僅女生 (800m / 4圈)</button>
+        </div>
+      </div>
+
+      <div id="lapGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
+    </div>
+
+    <!-- ==================== TAB 3: 彙整與寄給自己 ==================== -->
+    <div id="tab-report" class="hidden space-y-4">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-semibold">全班人數</div>
+          <div id="statTotal" class="text-2xl font-extrabold text-slate-800 mt-1">0 人</div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-semibold">五項皆完成</div>
+          <div id="statDone" class="text-2xl font-extrabold text-emerald-600 mt-1">0 人</div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-semibold">尚有缺漏項目</div>
+          <div id="statPending" class="text-2xl font-extrabold text-amber-600 mt-1">0 人</div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-semibold">銅牌以上項目比例</div>
+          <div id="statPassRate" class="text-2xl font-extrabold text-sky-600 mt-1">-</div>
+        </div>
+      </div>
+
+      <!-- 寄給自己 & 匯出控制區 -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-3">
+        <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+          <i data-lucide="send" class="w-5 h-5 text-sky-600"></i> 測驗完成後，一鍵寄給自己或匯出報表
+        </h2>
+        <p class="text-xs text-slate-500">本系統完全免登入 GAS！您可以直接喚起裝置上的郵件 App（Gmail / Apple Mail / Outlook）將成績寄給自己，或直接下載 HTML 美觀報告與運動部上傳格式 CSV。</p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button onclick="emailReportViaMailto()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm px-4 py-2.5 rounded-lg shadow flex items-center gap-2 transition">
+            <i data-lucide="mail" class="w-4 h-4"></i> 用郵件 App 寄給自己
+          </button>
+          <button onclick="downloadHtmlReport()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm px-4 py-2.5 rounded-lg shadow flex items-center gap-2 transition">
+            <i data-lucide="file-text" class="w-4 h-4"></i> 下載精美 HTML 成績報告
+          </button>
+          <button onclick="exportClassCsv()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-4 py-2.5 rounded-lg shadow flex items-center gap-2 transition">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> 匯出運動部上傳格式 CSV
+          </button>
+          <button onclick="copyPlainSummary()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm px-4 py-2.5 rounded-lg border border-slate-300 flex items-center gap-2 transition">
+            <i data-lucide="copy" class="w-4 h-4"></i> 複製成績摘要文字
+          </button>
+        </div>
+      </div>
+
+      <!-- 本班完整成績預覽表 -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 overflow-x-auto">
+        <h3 class="text-sm font-bold text-slate-800 mb-3">本班成績與常模等第總覽</h3>
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+              <th class="p-2">座號</th>
+              <th class="p-2">姓名</th>
+              <th class="p-2">性別(足歲)</th>
+              <th class="p-2">BMI</th>
+              <th class="p-2">立定跳遠</th>
+              <th class="p-2">坐姿體前彎</th>
+              <th class="p-2">仰臥捲腹</th>
+              <th class="p-2">心肺耐力</th>
+              <th class="p-2">狀態</th>
+            </tr>
+          </thead>
+          <tbody id="adminTbody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: 匯入班級名單 ==================== -->
+    <div id="tab-roster" class="hidden space-y-4">
+      <!-- 批次貼上匯入 -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="upload" class="w-5 h-5 text-emerald-600"></i> 自己匯入班級學生名單（免後台、支援極簡 4 欄）
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">可直接從 Excel 或校務系統複製貼上！支援 <strong>4 欄極簡格式（班級, 座號, 姓名, 性別）</strong> 或 <strong>7 欄完整格式</strong>。</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <label class="text-xs sm:text-sm bg-sky-600 hover:bg-sky-700 text-white font-bold px-3.5 py-2 rounded-xl shadow cursor-pointer flex items-center gap-1.5">
+              📂 選擇 CSV / TXT 檔案匯入
+              <input type="file" accept=".csv,.txt,text/csv,text/plain" onchange="importRosterFile(event)" class="hidden" />
+            </label>
+            <button onclick="pasteFromClipboard()" class="text-xs sm:text-sm bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3.5 py-2 rounded-xl shadow">
+              📋 一鍵貼上剪貼簿
+            </button>
+            <button onclick="fillSampleImport()" class="text-xs sm:text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-2 rounded-xl border border-slate-300">
+              填入格式範例
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">匯入學年度</label>
+            <select id="importYearInput" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-slate-50">
+              <option value="115學年度">115學年度</option>
+              <option value="116學年度">116學年度</option>
+              <option value="117學年度">117學年度</option>
+              <option value="118學年度">118學年度</option>
+              <option value="119學年度">119學年度</option>
+            </select>
+          </div>
+          <div class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+            <strong>極簡 4 欄：</strong>班級, 座號, 姓名, 性別(男/女)<br/>
+            <strong>完整 7 欄：</strong>班級, 座號, 學號, 姓名, 性別, 生日, 學生Email
+          </div>
+        </div>
+
+        <textarea id="importTextarea" rows="7" placeholder="支援極簡 4 欄直接貼上（Tab 或逗號分隔）：&#10;701	1	林小美	女&#10;701	21	陳大明	男" class="w-full border border-slate-300 rounded-lg p-3 text-xs sm:text-sm font-mono focus:ring-2 focus:ring-sky-500 outline-none"></textarea>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="importStudentsLocal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-5 py-2.5 rounded-lg shadow flex items-center gap-2">
+            <i data-lucide="check" class="w-4 h-4"></i> 匯入名單並開始測驗
+          </button>
+          <button onclick="loadDemoClass()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm px-4 py-2.5 rounded-lg border border-slate-300">
+            載入 701 示範班級
+          </button>
+        </div>
+      </div>
+
+      <!-- 單筆學生轉入／移除管理 -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="user-cog" class="w-5 h-5 text-sky-600"></i> 個別班級學生新增／移除
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">針對目前所選班級新增轉入生或移除轉出生。</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="manageTargetBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200">尚未選擇班級</span>
+            <button onclick="clearCurrentClass()" class="text-xs bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold px-2.5 py-1 rounded-lg">清空此班</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-slate-50 p-3 rounded-lg border border-slate-200 items-end">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">座號 *</label>
+            <input id="addSeatNo" type="number" placeholder="例：15" class="w-full border border-slate-300 rounded px-2 py-1.5 text-sm bg-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">姓名 *</label>
+            <input id="addName" type="text" placeholder="學生姓名" class="w-full border border-slate-300 rounded px-2 py-1.5 text-sm bg-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">性別</label>
+            <select id="addGender" class="w-full border border-slate-300 rounded px-2 py-1.5 text-sm bg-white">
+              <option value="女">女</option>
+              <option value="男">男</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">生日 (選填)</label>
+            <input id="addBirthday" type="text" placeholder="預設依年級13~15歲" class="w-full border border-slate-300 rounded px-2 py-1.5 text-sm bg-white" />
+          </div>
+          <div>
+            <button onclick="addTransferStudent()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm py-1.5 px-3 rounded-lg flex items-center justify-center gap-1">
+              <i data-lucide="user-plus" class="w-4 h-4"></i> 新增學生
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto max-h-64 overflow-y-auto border border-slate-200 rounded-lg">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="bg-slate-100 sticky top-0">
+              <tr class="text-slate-700 border-b border-slate-200">
+                <th class="p-2">座號</th>
+                <th class="p-2">姓名</th>
+                <th class="p-2">性別</th>
+                <th class="p-2">足歲</th>
+                <th class="p-2 text-right">操作</th>
+              </tr>
+            </thead>
+            <tbody id="manageStudentTbody" class="divide-y divide-slate-200">
+              <tr><td colspan="5" class="p-4 text-center text-slate-400">請先於上方選擇班級</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 匯出內容預覽與複製彈窗（平板預覽器防擋備用） -->
+  <div id="exportFallbackModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full p-5 shadow-2xl" style="max-width:560px;">
+      <div class="flex justify-between items-center mb-2">
+        <h3 id="exportFallbackTitle" class="font-bold text-slate-800 text-base">成績匯出內容</h3>
+        <button onclick="closeExportFallbackModal()" class="text-slate-500 font-bold px-2 py-1">✕</button>
+      </div>
+      <p id="exportFallbackHint" class="text-xs text-slate-500 mb-2">若目前使用的預覽器限制直接下載或寄信，請點選下方「全選文字」手動複製，或點右上／左下角分享鈕改用 Safari / Chrome 開啟。</p>
+      <textarea id="exportFallbackText" rows="10" readonly class="w-full border border-slate-300 rounded-xl p-3 text-xs font-mono bg-slate-50"></textarea>
+      <div class="flex gap-2 mt-3">
+        <button onclick="selectFallbackText()" class="flex-1 bg-sky-600 text-white font-bold py-2.5 rounded-xl text-sm">全選文字</button>
+        <button onclick="closeExportFallbackModal()" class="flex-1 bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Code 彈窗 -->
+  <div id="qrModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 text-center shadow-2xl">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="font-bold text-slate-800">分享本系統給其他老師</h3>
+        <button onclick="closeQrModal()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="qrcodeContainer" class="flex justify-center p-3 bg-white border border-slate-200 rounded-xl mx-auto"></div>
+      <p class="text-xs text-slate-500 mt-3">掃描即可開啟此免登入隨身版（每位老師的資料皆獨立儲存在自己的裝置中）。</p>
+      <button onclick="closeQrModal()" class="mt-4 w-full bg-slate-800 text-white font-bold py-2 rounded-lg text-sm">關閉</button>
+    </div>
+  </div>
+
+  <!-- Toast 提示訊息 -->
+  <div id="toastBox" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg max-w-sm"></div>
+
+  <!-- 頁尾版權宣告 -->
+  <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-xs text-slate-500 mt-auto">
+    © 本系統由瀚揚老師設計建置（<span id="footerYear">2026</span>） ｜ 國中體適能教師個人免後台版
+  </footer>
+
+  <script>
+    const SYSTEM_VERSION = 'v-7';
+    const STORAGE_KEY = 'pe_solo_fitness_db_v1';
+
+    const NORMS_DATA = {
+      jump: {
+        男: { 12:{pr25:136,pr50:155,pr75:179,pr85:189}, 13:{pr25:148,pr50:170,pr75:190,pr85:200}, 14:{pr25:165,pr50:185,pr75:203,pr85:213}, 15:{pr25:175,pr50:195,pr75:213,pr85:221} },
+        女: { 12:{pr25:120,pr50:135,pr75:142,pr85:150}, 13:{pr25:120,pr50:138,pr75:155,pr85:164}, 14:{pr25:122,pr50:138,pr75:155,pr85:165}, 15:{pr25:125,pr50:140,pr75:158,pr85:168} }
+      },
+      flex: {
+        男: { 12:{pr25:17,pr50:23,pr75:29,pr85:31}, 13:{pr25:18,pr50:24,pr75:30,pr85:33}, 14:{pr25:18,pr50:25,pr75:31,pr85:34}, 15:{pr25:18,pr50:25,pr75:32,pr85:35} },
+        女: { 12:{pr25:23,pr50:29,pr75:35,pr85:38}, 13:{pr25:24,pr50:30,pr75:35,pr85:39}, 14:{pr25:23,pr50:30,pr75:37,pr85:40}, 15:{pr25:25,pr50:31,pr75:38,pr85:42} }
+      },
+      curl: {
+        男: { 12:{pr25:15,pr50:28,pr75:38,pr85:43}, 13:{pr25:17,pr50:30,pr75:43,pr85:46}, 14:{pr25:19,pr50:33,pr75:47,pr85:48}, 15:{pr25:21,pr50:34,pr75:49,pr85:50} },
+        女: { 12:{pr25:12,pr50:27,pr75:35,pr85:40}, 13:{pr25:13,pr50:26,pr75:34,pr85:39}, 14:{pr25:12,pr50:25,pr75:33,pr85:38}, 15:{pr25:13,pr50:26,pr75:33,pr85:37} }
+      },
+      run: {
+        男: { 12:{pr25:297,pr50:257,pr75:240,pr85:223}, 13:{pr25:676,pr50:590,pr75:500,pr85:474}, 14:{pr25:659,pr50:554,pr75:477,pr85:448}, 15:{pr25:619,pr50:533,pr75:466,pr85:438} },
+        女: { 12:{pr25:315,pr50:284,pr75:270,pr85:255}, 13:{pr25:316,pr50:283,pr75:256,pr85:243}, 14:{pr25:323,pr50:289,pr75:263,pr85:250}, 15:{pr25:320,pr50:287,pr75:259,pr85:246} }
+      },
+      pacer: {
+        男: { 12:{pr25:27,pr50:37,pr75:49,pr85:57}, 13:{pr25:32,pr50:44,pr75:62,pr85:70}, 14:{pr25:34,pr50:46,pr75:64,pr85:74}, 15:{pr25:38,pr50:49,pr75:67,pr85:76} },
+        女: { 12:{pr25:20,pr50:26,pr75:41,pr85:47}, 13:{pr25:21,pr50:27,pr75:40,pr85:47}, 14:{pr25:21,pr50:27,pr75:41,pr85:47}, 15:{pr25:23,pr50:28,pr75:42,pr85:49} }
+      },
+      bmi: {
+        男: { 12:{under:15.1,over:21.5,obese:24.2}, 13:{under:15.7,over:22.2,obese:24.8}, 14:{under:16.3,over:22.7,obese:25.2}, 15:{under:16.9,over:23.1,obese:25.5} },
+        女: { 12:{under:14.8,over:21.6,obese:24.3}, 13:{under:15.3,over:22.2,obese:24.6}, 14:{under:15.8,over:22.7,obese:25.0}, 15:{under:16.1,over:22.7,obese:25.2} }
+      }
+    };
+
+    // 本機資料庫結構：{ years: { "115學年度": { "701": [students...] } } }
+    let localDb = { years: {} };
+    let state = {
+      year: '115學年度',
+      className: '',
+      students: [],
+      currentStation: 'all',
+      lapFilter: 'all',
+      lapData: {}
+    };
+
+    let swRunning = false, swStartMs = 0, swElapsedMs = 0, swInterval = null;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('footerYear').textContent = new Date().getFullYear();
+      document.getElementById('versionBadge').textContent = SYSTEM_VERSION;
+      document.getElementById('teacherName').value = localStorage.getItem('pe_solo_teacher_name') || '';
+      document.getElementById('teacherEmail').value = localStorage.getItem('pe_solo_teacher_email') || '';
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) localDb = JSON.parse(saved);
+      } catch (e) {}
+
+      refreshClassDropdown();
+      const firstCls = Object.keys(localDb.years[state.year] || {})[0];
+      if (firstCls) {
+        document.getElementById('selectClass').value = firstCls;
+        onClassChange();
+      }
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+
+    function persistDb() {
+      if (state.year && state.className) {
+        if (!localDb.years[state.year]) localDb.years[state.year] = {};
+        localDb.years[state.year][state.className] = state.students;
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(localDb));
+      } catch (e) {
+        console.warn('localStorage write failed:', e);
+      }
+    }
+
+    function saveTeacherProfile() {
+      try {
+        localStorage.setItem('pe_solo_teacher_name', document.getElementById('teacherName').value.trim());
+        localStorage.setItem('pe_solo_teacher_email', document.getElementById('teacherEmail').value.trim());
+      } catch (e) {}
+    }
+
+    function onYearChange() {
+      state.year = document.getElementById('selectYear').value;
+      const impYear = document.getElementById('importYearInput');
+      if (impYear) impYear.value = state.year;
+      state.className = '';
+      state.students = [];
+      refreshClassDropdown();
+      renderAllViews();
+    }
+
+    function refreshClassDropdown() {
+      const sel = document.getElementById('selectClass');
+      const classes = Object.keys(localDb.years[state.year] || {}).sort();
+      sel.innerHTML = '<option value="">-- 請選擇班級 --</option>';
+      classes.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c + ' 班';
+        sel.appendChild(opt);
+      });
+      if (state.className && classes.includes(state.className)) sel.value = state.className;
+    }
+
+    function onClassChange() {
+      state.className = document.getElementById('selectClass').value;
+      if (!state.className) {
+        state.students = [];
+      } else {
+        state.students = (localDb.years[state.year] && localDb.years[state.year][state.className]) || [];
+      }
+      initLapDataFromStudents();
+      renderAllViews();
+    }
+
+    // ==================== 匯入班級名單（支援4欄極簡或7欄完整） ====================
+    function importRosterFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const text = e.target.result || '';
+        if (text.includes('\uFFFD')) {
+          const big5Reader = new FileReader();
+          big5Reader.onload = ev => {
+            document.getElementById('importTextarea').value = (ev.target.result || '').replace(/^\uFEFF/, '');
+            importStudentsLocal();
+          };
+          big5Reader.readAsText(file, 'big5');
+          return;
+        }
+        document.getElementById('importTextarea').value = text.replace(/^\uFEFF/, '');
+        importStudentsLocal();
+      };
+      reader.readAsText(file, 'UTF-8');
+      event.target.value = '';
+    }
+
+    async function pasteFromClipboard() {
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.readText) {
+          return showToast('此瀏覽器不支援自動讀取剪貼簿，請長按下方輸入框點選「貼上」', true);
+        }
+        const text = await navigator.clipboard.readText();
+        if (!text || !text.trim()) return showToast('剪貼簿目前沒有文字內容', true);
+        document.getElementById('importTextarea').value = text;
+        showToast('已貼上剪貼簿內容，請點擊「匯入名單並開始測驗」');
+      } catch (err) {
+        showToast('請長按下方輸入框點選「貼上」即可', true);
+      }
+    }
+
+    function fillSampleImport() {
+      document.getElementById('importTextarea').value =
+        "701\t1\t林小美\t女\n" +
+        "701\t2\t陳詩婷\t女\n" +
+        "701\t21\t陳大明\t男\n" +
+        "701\t22\t張志豪\t男";
+    }
+
+    function importStudentsLocal() {
+      const year = document.getElementById('importYearInput').value;
+      const raw = document.getElementById('importTextarea').value.trim();
+      if (!raw) return showToast('請先貼上學生名單', true);
+
+      const lines = raw.split(/\r?\n/).filter(l => l.trim());
+      if (!localDb.years[year]) localDb.years[year] = {};
+
+      let count = 0;
+      let lastCls = '';
+      lines.forEach(line => {
+        let cols;
+        if (line.includes('\t')) cols = line.split('\t');
+        else if (line.includes(',')) cols = line.split(',');
+        else if (line.includes(';')) cols = line.split(';');
+        else cols = line.trim().split(/\s+/);
+        cols = cols.map(x => x.trim().replace(/^"(.*)"$/, '$1').trim());
+        if (cols.length < 4) return;
+        let cls, seatNo, studentId = '', name, genderRaw, birthday = '', email = '';
+        if (cols.length <= 5) {
+          // 極簡 4~5 欄：班級, 座號, 姓名, 性別, (選填Email)
+          [cls, seatNo, name, genderRaw] = cols;
+          email = cols[4] || '';
+        } else {
+          // 完整 6~7 欄：班級, 座號, 學號, 姓名, 性別, 生日, Email
+          [cls, seatNo, studentId, name, genderRaw, birthday, email] = cols;
+        }
+        if (!cls || !seatNo || !name || cls === '班級' || seatNo === '座號' || name === '姓名') return;
+        const gender = (genderRaw === '男' || genderRaw === 'M' || genderRaw === '1') ? '男' : '女';
+        const age = calcAge(birthday, cls);
+
+        if (!localDb.years[year][cls]) localDb.years[year][cls] = [];
+        const list = localDb.years[year][cls];
+        const existingIdx = list.findIndex(s => String(s.seatNo) === String(seatNo));
+        const newObj = {
+          year, className: cls, seatNo: String(seatNo), studentId: studentId || '',
+          name, gender, birthday: birthday || '', age, email: email || '',
+          scores: existingIdx >= 0 ? (list[existingIdx].scores || {}) : {}
+        };
+        if (existingIdx >= 0) list[existingIdx] = newObj;
+        else list.push(newObj);
+        list.sort((a, b) => (parseInt(a.seatNo, 10) || 0) - (parseInt(b.seatNo, 10) || 0));
+        lastCls = cls;
+        count++;
+      });
+
+      if (count === 0) return showToast('未解析出有效資料，請確認格式為：班級、座號、姓名、性別', true);
+      state.year = year;
+      document.getElementById('selectYear').value = year;
+      state.className = lastCls;
+      state.students = localDb.years[year][lastCls] || [];
+      persistDb();
+      refreshClassDropdown();
+      initLapDataFromStudents();
+      renderAllViews();
+      showToast(`已成功匯入 ${count} 位學生至【${lastCls} 班】！`);
+      switchTab('station');
+    }
+
+    function loadDemoClass() {
+      const year = document.getElementById('selectYear').value || '115學年度';
+      if (!localDb.years[year]) localDb.years[year] = {};
+      localDb.years[year]['701(示範)'] = [
+        { year, className:'701(示範)', seatNo:'1', studentId:'', name:'林小美', gender:'女', birthday:'', age:13, email:'', scores:{} },
+        { year, className:'701(示範)', seatNo:'2', studentId:'', name:'黃雅婷', gender:'女', birthday:'', age:13, email:'', scores:{} },
+        { year, className:'701(示範)', seatNo:'21', studentId:'', name:'陳大明', gender:'男', birthday:'', age:13, email:'', scores:{} },
+        { year, className:'701(示範)', seatNo:'22', studentId:'', name:'張志豪', gender:'男', birthday:'', age:13, email:'', scores:{} }
+      ];
+      state.year = year;
+      state.className = '701(示範)';
+      state.students = localDb.years[year]['701(示範)'];
+      persistDb();
+      refreshClassDropdown();
+      initLapDataFromStudents();
+      renderAllViews();
+      showToast('已載入 701 示範班級！');
+    }
+
+    function addTransferStudent() {
+      if (!state.className) return showToast('請先選擇班級', true);
+      const seatNo = document.getElementById('addSeatNo').value.trim();
+      const name = document.getElementById('addName').value.trim();
+      const gender = document.getElementById('addGender').value;
+      const birthday = document.getElementById('addBirthday').value.trim();
+      if (!seatNo || !name) return showToast('請輸入座號與姓名', true);
+
+      const age = calcAge(birthday, state.className);
+      state.students = state.students.filter(s => String(s.seatNo) !== String(seatNo));
+      state.students.push({ year: state.year, className: state.className, seatNo, studentId: '', name, gender, birthday, age, email: '', scores: {} });
+      state.students.sort((a, b) => (parseInt(a.seatNo, 10) || 0) - (parseInt(b.seatNo, 10) || 0));
+      persistDb();
+      initLapDataFromStudents();
+      renderAllViews();
+      document.getElementById('addSeatNo').value = '';
+      document.getElementById('addName').value = '';
+      showToast(`已新增 ${seatNo}號 ${name}`);
+    }
+
+    function removeStudentLocal(seatNo) {
+      if (!confirm(`確定要從本班移除 ${seatNo} 號學生嗎？`)) return;
+      state.students = state.students.filter(s => String(s.seatNo) !== String(seatNo));
+      persistDb();
+      initLapDataFromStudents();
+      renderAllViews();
+    }
+
+    function clearCurrentClass() {
+      if (!state.className) return;
+      if (!confirm(`確定要清空 ${state.year} ${state.className} 班所有名單與成績嗎？`)) return;
+      delete localDb.years[state.year][state.className];
+      state.className = '';
+      state.students = [];
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(localDb)); } catch (e) {}
+      refreshClassDropdown();
+      renderAllViews();
+      showToast('已清空該班資料');
+    }
+
+    // ==================== 備份與還原 ====================
+    function exportBackupJson() {
+      const jsonStr = JSON.stringify(localDb, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      triggerFileDownload(blob, `體適能個人備份_${new Date().toISOString().slice(0,10)}.json`, 'JSON 備份內容', jsonStr);
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const obj = JSON.parse(e.target.result);
+          if (!obj || !obj.years) throw new Error('格式不符');
+          localDb = obj;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(localDb)); } catch (e) {}
+          refreshClassDropdown();
+          const firstCls = Object.keys(localDb.years[state.year] || {})[0] || '';
+          state.className = firstCls;
+          state.students = firstCls ? localDb.years[state.year][firstCls] : [];
+          if (firstCls) document.getElementById('selectClass').value = firstCls;
+          initLapDataFromStudents();
+          renderAllViews();
+          showToast('已成功還原備份資料！');
+        } catch (err) {
+          showToast('還原失敗：備份檔格式不正確', true);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ==================== 分頁與測驗站切換 ====================
+    function switchTab(tabName) {
+      ['station', 'lap', 'report', 'roster'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`tabBtn-${t}`);
+        if (t === tabName) {
+          btn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-sky-600 to-blue-600 text-white shadow-md shadow-sky-500/20 flex items-center justify-center gap-1.5 transition';
+        } else {
+          btn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 flex items-center justify-center gap-1.5 transition';
+        }
+      });
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      if (tabName === 'report') renderReportTable();
+      if (tabName === 'lap') renderLapGrid();
+    }
+
+    function setStation(st) {
+      state.currentStation = st;
+      document.querySelectorAll('.st-btn').forEach(btn => {
+        btn.className = btn.dataset.st === st
+          ? 'st-btn whitespace-nowrap shrink-0 bg-sky-600 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full'
+          : 'st-btn whitespace-nowrap shrink-0 bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold px-4 py-2 rounded-full';
+      });
+      applyStationColumnVisibility();
+    }
+
+    function applyStationColumnVisibility() {
+      const st = state.currentStation;
+      document.querySelectorAll('.st-col').forEach(el => {
+        if (st === 'all' || el.classList.contains(`st-${st}`)) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+    }
+
+    function renderAllViews() {
+      renderStationTable();
+      renderLapGrid();
+      renderReportTable();
+      renderManageStudentTable();
+    }
+
+    function renderStationTable() {
+      const empty = document.getElementById('stationEmptyHint');
+      const wrap = document.getElementById('stationTableWrap');
+      const tbody = document.getElementById('stationTbody');
+      if (state.students.length === 0) {
+        empty.classList.remove('hidden');
+        wrap.classList.add('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      wrap.classList.remove('hidden');
+
+      tbody.innerHTML = state.students.map((s, idx) => {
+        const sc = s.scores || {};
+        const bmiPreview = calcPreviewBmi(sc.height, sc.weight, s.gender, s.age);
+        const jumpBest = getBestVal(sc.jump1, sc.jump2);
+        const jumpGrade = jumpBest !== null ? evalNorm('jump', jumpBest, s.gender, s.age, false) : '';
+        const flexBest = getBestVal(sc.flex1, sc.flex2);
+        const flexGrade = flexBest !== null ? evalNorm('flex', flexBest, s.gender, s.age, false) : '';
+        const curlGrade = isNum(sc.curl) ? evalNorm('curl', Number(sc.curl), s.gender, s.age, false) : '';
+        const pacerVal = (sc.cardioType === 'PACER' && isNum(sc.cardioRaw)) ? sc.cardioRaw : '';
+        const pacerGrade = pacerVal !== '' ? evalNorm('pacer', Number(pacerVal), s.gender, s.age, false) : '';
+
+        const genderPill = s.gender === '女'
+          ? '<span class="inline-block px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-pink-100 text-pink-700">女</span>'
+          : '<span class="inline-block px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-700">男</span>';
+
+        return `
+          <tr class="hover:bg-sky-50/40 transition-colors">
+            <td class="p-3 whitespace-nowrap sticky-col">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-mono font-bold text-xs flex items-center justify-center shrink-0">${s.seatNo}</span>
+                <div>
+                  <div class="font-bold text-slate-800">${s.name}</div>
+                  <div class="flex items-center gap-1 mt-0.5">${genderPill} <span class="text-[11px] text-slate-400">${s.age}歲</span></div>
+                </div>
+              </div>
+            </td>
+            <td class="p-3 st-col st-bmi">
+              <div class="flex items-center gap-1.5">
+                <input type="number" inputmode="decimal" step="0.1" placeholder="身高" value="${valOrEmpty(sc.height)}" onchange="updateScore(${idx},'height',this.value)" class="score-input" />
+                <input type="number" inputmode="decimal" step="0.1" placeholder="體重" value="${valOrEmpty(sc.weight)}" onchange="updateScore(${idx},'weight',this.value)" class="score-input" />
+              </div>
+              <div class="text-[11px] mt-1 font-medium text-slate-500">${bmiPreview}</div>
+            </td>
+            <td class="p-3 st-col st-jump">
+              <div class="flex items-center gap-1.5">
+                <input type="number" inputmode="numeric" placeholder="1次" value="${valOrEmpty(sc.jump1)}" onchange="updateScore(${idx},'jump1',this.value)" class="score-input" />
+                <input type="number" inputmode="numeric" placeholder="2次" value="${valOrEmpty(sc.jump2)}" onchange="updateScore(${idx},'jump2',this.value)" class="score-input" />
+              </div>
+              <div class="text-[11px] mt-1">${jumpBest !== null ? `<span class="text-slate-600 font-semibold">${jumpBest}cm</span> ${gradeBadge(jumpGrade)}` : ''}</div>
+            </td>
+            <td class="p-3 st-col st-flex">
+              <div class="flex items-center gap-1.5">
+                <input type="number" inputmode="decimal" step="0.5" placeholder="1次" value="${valOrEmpty(sc.flex1)}" onchange="updateScore(${idx},'flex1',this.value)" class="score-input" />
+                <input type="number" inputmode="decimal" step="0.5" placeholder="2次" value="${valOrEmpty(sc.flex2)}" onchange="updateScore(${idx},'flex2',this.value)" class="score-input" />
+              </div>
+              <div class="text-[11px] mt-1">${flexBest !== null ? `<span class="text-slate-600 font-semibold">${flexBest}cm</span> ${gradeBadge(flexGrade)}` : ''}</div>
+            </td>
+            <td class="p-3 st-col st-curl">
+              <input type="number" inputmode="numeric" placeholder="次數" value="${valOrEmpty(sc.curl)}" onchange="updateScore(${idx},'curl',this.value)" class="score-input" />
+              <div class="text-[11px] mt-1">${gradeBadge(curlGrade)}</div>
+            </td>
+            <td class="p-3 st-col st-pacer">
+              <input type="number" inputmode="numeric" placeholder="趟數" value="${pacerVal}" onchange="updatePacer(${idx},this.value)" class="score-input" />
+              <div class="text-[11px] mt-1">${gradeBadge(pacerGrade)}</div>
+            </td>
+            <td class="p-3 st-col st-all">
+              <input type="text" placeholder="04:20" value="${sc.cardioType !== 'PACER' ? valOrEmpty(sc.cardioRaw) : ''}" onchange="updateRunRaw(${idx},this.value)" class="score-input score-input-wide" />
+              <div class="text-[11px] mt-1">${sc.cardioType !== 'PACER' && sc.cardioRaw ? gradeBadge(evalNorm('run', parseTimeToSec(sc.cardioRaw), s.gender, s.age, true)) : ''}</div>
+            </td>
+          </tr>`;
+      }).join('');
+      applyStationColumnVisibility();
+    }
+
+    function updateScore(idx, field, val) {
+      if (!state.students[idx].scores) state.students[idx].scores = {};
+      state.students[idx].scores[field] = val === '' ? '' : Number(val);
+      persistDb();
+      renderStationTable();
+    }
+
+    function updatePacer(idx, val) {
+      if (!state.students[idx].scores) state.students[idx].scores = {};
+      state.students[idx].scores.cardioType = val === '' ? '' : 'PACER';
+      state.students[idx].scores.cardioRaw = val === '' ? '' : Number(val);
+      persistDb();
+      renderStationTable();
+    }
+
+    function updateRunRaw(idx, val) {
+      if (!state.students[idx].scores) state.students[idx].scores = {};
+      state.students[idx].scores.cardioType = val.trim() === '' ? '' : '跑走';
+      state.students[idx].scores.cardioRaw = val.trim();
+      persistDb();
+      renderStationTable();
+    }
+
+    // ==================== 200m 計圈碼錶 ====================
+    function initLapDataFromStudents() {
+      state.lapData = {};
+      state.students.forEach(s => {
+        state.lapData[s.seatNo] = {
+          currentLaps: 0,
+          targetLaps: s.gender === '女' ? 4 : 8,
+          lastClickMs: 0,
+          lastLapElapsedMs: 0,
+          lastSplitStr: '',
+          finishedTimeStr: '',
+          finished: false
+        };
+      });
+    }
+
+    function setLapFilter(filter) {
+      state.lapFilter = filter;
+      ['all', '男', '女'].forEach(f => {
+        document.getElementById(`lapFilter-${f}`).className = f === filter
+          ? 'px-3 py-1 rounded-full bg-sky-600 text-white font-bold'
+          : 'px-3 py-1 rounded-full bg-slate-700 text-slate-200 font-bold';
+      });
+      renderLapGrid();
+    }
+
+    function toggleStopwatch() {
+      const btn = document.getElementById('btnTimerToggle');
+      if (swRunning) {
+        swRunning = false;
+        clearInterval(swInterval);
+        btn.innerHTML = '<i data-lucide="play" class="w-5 h-5"></i> 繼續計時';
+        btn.className = 'bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-5 py-3 rounded-xl text-sm sm:text-base flex items-center gap-2 shadow';
+      } else {
+        swRunning = true;
+        swStartMs = Date.now() - swElapsedMs;
+        swInterval = setInterval(() => {
+          swElapsedMs = Date.now() - swStartMs;
+          document.getElementById('stopwatchDisplay').textContent = formatMs(swElapsedMs, true);
+        }, 100);
+        btn.innerHTML = '<i data-lucide="pause" class="w-5 h-5"></i> 暫停計時';
+        btn.className = 'bg-amber-500 hover:bg-amber-600 text-white font-bold px-5 py-3 rounded-xl text-sm sm:text-base flex items-center gap-2 shadow';
+      }
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function resetStopwatch() {
+      if (swElapsedMs > 0 && !confirm('確定要重設碼錶與目前圈數嗎？')) return;
+      swRunning = false;
+      clearInterval(swInterval);
+      swElapsedMs = 0;
+      document.getElementById('stopwatchDisplay').textContent = '00:00.0';
+      const btn = document.getElementById('btnTimerToggle');
+      btn.innerHTML = '<i data-lucide="play" class="w-5 h-5"></i> 開始計時';
+      btn.className = 'bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-5 py-3 rounded-xl text-sm sm:text-base flex items-center gap-2 shadow';
+      initLapDataFromStudents();
+      renderLapGrid();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function renderLapGrid() {
+      const grid = document.getElementById('lapGrid');
+      const filtered = state.students.filter(s => state.lapFilter === 'all' || s.gender === state.lapFilter);
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="col-span-full text-center py-10 text-slate-400 text-sm">請先匯入或選擇班級</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(s => {
+        const d = state.lapData[s.seatNo] || { currentLaps: 0, targetLaps: s.gender === '女' ? 4 : 8, finished: false };
+        const pct = Math.min(100, Math.round((d.currentLaps / d.targetLaps) * 100));
+        const isLastLap = !d.finished && d.currentLaps === d.targetLaps - 1;
+        let cardStyle = 'bg-white border-slate-200 hover:border-sky-400';
+        let statusTag = `<span class="text-[11px] text-slate-500">${s.gender === '女' ? '800m' : '1600m'}</span>`;
+        if (d.finished) {
+          cardStyle = 'bg-emerald-50 border-emerald-500 ring-2 ring-emerald-400';
+          statusTag = `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-200 px-1.5 py-0.5 rounded">已完賽 ${d.finishedTimeStr}</span>`;
+        } else if (isLastLap) {
+          cardStyle = 'bg-amber-50 border-amber-500 ring-2 ring-amber-400';
+          statusTag = `<span class="text-[11px] font-bold text-amber-800 bg-amber-200 px-1.5 py-0.5 rounded">最後一圈！</span>`;
+        }
+        return `
+          <div onclick="incrementLap('${s.seatNo}')" class="lap-card cursor-pointer rounded-xl border-2 p-3 shadow-sm flex flex-col justify-between ${cardStyle}">
+            <div class="flex items-start justify-between gap-1">
+              <div>
+                <div class="font-extrabold text-slate-800 text-sm sm:text-base">${s.seatNo}號 ${s.name}</div>
+                ${statusTag}
+              </div>
+              <button onclick="event.stopPropagation(); decrementLap('${s.seatNo}')" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-3 py-1.5 rounded-lg" style="min-width:44px;min-height:36px;">-1</button>
+            </div>
+            <div class="my-2">
+              <div class="flex items-baseline justify-between">
+                <span class="text-2xl font-mono font-extrabold text-slate-900">${d.currentLaps} <span class="text-sm font-normal text-slate-500">/ ${d.targetLaps} 圈</span></span>
+                <span class="text-[11px] text-slate-500">${d.lastSplitStr || ''}</span>
+              </div>
+              <div class="w-full bg-slate-200 h-2 rounded-full mt-1.5 overflow-hidden">
+                <div class="h-full ${d.finished ? 'bg-emerald-500' : (isLastLap ? 'bg-amber-500' : 'bg-sky-500')}" style="width:${pct}%"></div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function incrementLap(seatNo) {
+      if (!swRunning && swElapsedMs === 0) return showToast('請先點擊「開始計時」再開始計圈！', true);
+      const d = state.lapData[seatNo];
+      if (!d || d.finished) return;
+      const now = Date.now();
+      if (now - d.lastClickMs < 5000) return showToast(`${seatNo}號 防連點保護中（5秒內不重複計圈）`, true);
+      d.lastClickMs = now;
+      d.currentLaps += 1;
+      const splitMs = swElapsedMs - d.lastLapElapsedMs;
+      d.lastLapElapsedMs = swElapsedMs;
+      d.lastSplitStr = `單圈 ${Math.round(splitMs / 1000)}s`;
+      if (d.currentLaps >= d.targetLaps) {
+        d.finished = true;
+        d.finishedTimeStr = formatMs(swElapsedMs, false);
+      }
+      renderLapGrid();
+    }
+
+    function decrementLap(seatNo) {
+      const d = state.lapData[seatNo];
+      if (!d || d.currentLaps <= 0) return;
+      d.currentLaps -= 1;
+      d.finished = false;
+      d.finishedTimeStr = '';
+      d.lastClickMs = 0;
+      renderLapGrid();
+    }
+
+    function applyLapResultsToScores() {
+      let count = 0;
+      state.students.forEach(s => {
+        const d = state.lapData[s.seatNo];
+        if (d && d.finished && d.finishedTimeStr) {
+          if (!s.scores) s.scores = {};
+          s.scores.cardioType = '跑走';
+          s.scores.cardioRaw = d.finishedTimeStr;
+          count++;
+        }
+      });
+      if (count === 0) return showToast('目前尚無已完賽的學生紀錄', true);
+      persistDb();
+      renderAllViews();
+      showToast(`已將 ${count} 位完賽學生時間寫入並自動存檔！`);
+    }
+
+    // ==================== 報告彙整與寄給自己 ====================
+    function renderReportTable() {
+      const tbody = document.getElementById('adminTbody');
+      let done = 0, gradedItems = 0, passItems = 0;
+
+      tbody.innerHTML = state.students.map(s => {
+        const sc = s.scores || {};
+        const jumpBest = getBestVal(sc.jump1, sc.jump2);
+        const flexBest = getBestVal(sc.flex1, sc.flex2);
+        const hasBmi = isNum(sc.height) && isNum(sc.weight);
+        const isAllDone = hasBmi && jumpBest !== null && flexBest !== null && isNum(sc.curl) && (sc.cardioRaw !== '' && sc.cardioRaw != null);
+        if (isAllDone) done++;
+
+        const jG = jumpBest !== null ? evalNorm('jump', jumpBest, s.gender, s.age, false) : '';
+        const fG = flexBest !== null ? evalNorm('flex', flexBest, s.gender, s.age, false) : '';
+        const cG = isNum(sc.curl) ? evalNorm('curl', Number(sc.curl), s.gender, s.age, false) : '';
+        const rG = sc.cardioRaw ? (sc.cardioType === 'PACER' ? evalNorm('pacer', Number(sc.cardioRaw), s.gender, s.age, false) : evalNorm('run', parseTimeToSec(sc.cardioRaw), s.gender, s.age, true)) : '';
+
+        [jG, fG, cG, rG].forEach(g => {
+          if (g) {
+            gradedItems++;
+            if (g === '金牌' || g === '銀牌' || g === '銅牌') passItems++;
+          }
+        });
+
+        const bmiStr = hasBmi ? (Number(sc.weight) / Math.pow(Number(sc.height) / 100, 2)).toFixed(1) : '-';
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="p-2">${s.seatNo}</td>
+            <td class="p-2 font-bold">${s.name}</td>
+            <td class="p-2">${s.gender} (${s.age}歲)</td>
+            <td class="p-2">${bmiStr}</td>
+            <td class="p-2">${jumpBest !== null ? jumpBest + ' cm ' + gradeBadge(jG) : '-'}</td>
+            <td class="p-2">${flexBest !== null ? flexBest + ' cm ' + gradeBadge(fG) : '-'}</td>
+            <td class="p-2">${isNum(sc.curl) ? sc.curl + ' 次 ' + gradeBadge(cG) : '-'}</td>
+            <td class="p-2">${sc.cardioRaw ? sc.cardioRaw + ' ' + gradeBadge(rG) : '-'}</td>
+            <td class="p-2">${isAllDone ? '<span class="text-emerald-600 font-bold">已完成</span>' : '<span class="text-amber-600">進行中</span>'}</td>
+          </tr>`;
+      }).join('');
+
+      document.getElementById('statTotal').textContent = `${state.students.length} 人`;
+      document.getElementById('statDone').textContent = `${done} 人`;
+      document.getElementById('statPending').textContent = `${state.students.length - done} 人`;
+      document.getElementById('statPassRate').textContent = gradedItems > 0 ? `${Math.round((passItems / gradedItems) * 100)}%` : '-';
+    }
+
+    function buildPlainSummaryText() {
+      const tName = document.getElementById('teacherName').value.trim() || '體育老師';
+      const lines = [
+        `【體適能班級彙整報告】${state.year} ${state.className} 班（${tName}）`,
+        `座號\t姓名\t性別\tBMI\t跳遠(cm)\t體前彎(cm)\t仰臥捲腹\t心肺耐力`
+      ];
+      state.students.forEach(s => {
+        const sc = s.scores || {};
+        const jBest = getBestVal(sc.jump1, sc.jump2);
+        const fBest = getBestVal(sc.flex1, sc.flex2);
+        const bmi = (isNum(sc.height) && isNum(sc.weight)) ? (Number(sc.weight) / Math.pow(Number(sc.height)/100, 2)).toFixed(1) : '-';
+        lines.push(`${s.seatNo}\t${s.name}\t${s.gender}\t${bmi}\t${jBest ?? '-'}\t${fBest ?? '-'}\t${sc.curl ?? '-'}\t${sc.cardioRaw || '-'}`);
+      });
+      return lines.join('\n');
+    }
+
+    function openExportFallbackModal(title, text, hint) {
+      document.getElementById('exportFallbackTitle').textContent = title;
+      document.getElementById('exportFallbackText').value = text;
+      if (hint) document.getElementById('exportFallbackHint').textContent = hint;
+      document.getElementById('exportFallbackModal').classList.remove('hidden');
+    }
+
+    function closeExportFallbackModal() {
+      document.getElementById('exportFallbackModal').classList.add('hidden');
+    }
+
+    function selectFallbackText() {
+      const ta = document.getElementById('exportFallbackText');
+      ta.focus();
+      ta.select();
+      try {
+        if (document.execCommand('copy')) showToast('已複製全部內容！');
+        else showToast('已全選文字，請點選彈出的「拷貝」');
+      } catch (e) {
+        showToast('已全選文字，請點選彈出的「拷貝」');
+      }
+    }
+
+    async function triggerFileDownload(blob, filename, fallbackTitle, fallbackText) {
+      // 1. 優先嘗試平板原生分享（iPadOS Safari / Android Chrome 可直接存檔或寄信/傳LINE）
+      if (navigator.canShare && typeof File !== 'undefined') {
+        try {
+          const file = new File([blob], filename, { type: blob.type || 'text/plain' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: filename });
+            showToast(`已開啟分享選單：${filename}`);
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      // 2. 標準瀏覽器下載（必須掛載到 document.body，Safari 才會觸發）
+      try {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }, 1000);
+        showToast(`已嘗試下載：${filename}（若在檔案App預覽器無反應，請改用 Safari 開啟）`);
+      } catch (e) {
+        if (fallbackText) openExportFallbackModal(fallbackTitle || filename, fallbackText);
+      }
+    }
+
+    function emailReportViaMailto() {
+      if (!state.className || state.students.length === 0) return showToast('目前無班級成績資料', true);
+      const email = document.getElementById('teacherEmail').value.trim();
+      const subjectText = `【體適能班級成績】${state.year} ${state.className} 班`;
+      const summary = buildPlainSummaryText();
+      const mailtoUrl = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(summary)}`;
+      try {
+        const a = document.createElement('a');
+        a.href = mailtoUrl;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } catch (e) {}
+      if (navigator.share) {
+        navigator.share({ title: subjectText, text: summary }).catch(() => {});
+      } else {
+        showToast('若未跳出郵件 App，請改用 Safari 開啟或點「複製成績摘要文字」', false);
+      }
+    }
+
+    function copyPlainSummary() {
+      if (!state.className || state.students.length === 0) return showToast('目前無班級成績資料', true);
+      const text = buildPlainSummaryText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('已複製全班成績文字，可直接貼至 Mail 或 LINE！');
+        }).catch(() => {
+          openExportFallbackModal('全班成績摘要（請全選複製）', text);
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        if (ok) showToast('已複製全班成績文字！');
+        else openExportFallbackModal('全班成績摘要（請全選複製）', text);
+      }
+    }
+
+    function downloadHtmlReport() {
+      if (!state.className || state.students.length === 0) return showToast('目前無班級成績資料', true);
+      const tName = document.getElementById('teacherName').value.trim() || '體育老師';
+      const rowsHtml = state.students.map(s => {
+        const sc = s.scores || {};
+        const jBest = getBestVal(sc.jump1, sc.jump2);
+        const fBest = getBestVal(sc.flex1, sc.flex2);
+        const bmi = (isNum(sc.height) && isNum(sc.weight)) ? (Number(sc.weight) / Math.pow(Number(sc.height)/100, 2)).toFixed(1) : '-';
+        return `<tr><td>${s.seatNo}</td><td><b>${s.name}</b></td><td>${s.gender} (${s.age}歲)</td><td>${bmi}</td><td>${jBest ?? '-'}</td><td>${fBest ?? '-'}</td><td>${sc.curl ?? '-'}</td><td>${sc.cardioRaw || '-'}</td></tr>`;
+      }).join('');
+      const doc = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title>${state.year}_${state.className}_體適能報告</title><style>body{font-family:'PingFang TC','Microsoft JhengHei',sans-serif;padding:24px;color:#1e293b}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border:1px solid #cbd5e1;padding:8px;text-align:center}th{background:#f1f5f9}</style></head><body><h2>📊 國中體適能班級成績彙整報告</h2><p>學年度：${state.year} ｜ 班級：${state.className} 班 ｜ 老師：${tName}</p><table><thead><tr><th>座號</th><th>姓名</th><th>性別/足歲</th><th>BMI</th><th>立定跳遠(cm)</th><th>坐姿體前彎(cm)</th><th>仰臥捲腹(次)</th><th>心肺耐力</th></tr></thead><tbody>${rowsHtml}</tbody></table></body></html>`;
+      const blob = new Blob([doc], { type: 'text/html;charset=utf-8;' });
+      triggerFileDownload(blob, `${state.year}_${state.className}_體適能成績報告.html`, 'HTML 報告原始碼', buildPlainSummaryText());
+    }
+
+    function exportClassCsv() {
+      if (state.students.length === 0) return showToast('目前無資料可匯出', true);
+      const now = new Date();
+      const rocY = String(now.getFullYear() - 1911).padStart(3, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const testDateRoc = rocY + mm + dd;
+      const gradeNum = String(state.className || '').trim()[0] || '7';
+
+      const headers = [
+        '測驗日期(民國7碼)','學校類別','年級','班級','座號','學號','姓名',
+        '性別(1男2女)','身高(cm)','體重(kg)','坐姿體前彎(cm)','立定跳遠(cm)',
+        '仰臥捲腹(次)','800/1600公尺跑走(秒)','漸速耐力折返跑(趟)'
+      ];
+      const rows = state.students.map(s => {
+        const sc = s.scores || {};
+        const genderCode = s.gender === '男' ? '1' : '2';
+        const jBest = getBestVal(sc.jump1, sc.jump2);
+        const fBest = getBestVal(sc.flex1, sc.flex2);
+        const isPacer = sc.cardioType === 'PACER' || sc.cardioType === '漸速耐力折返跑';
+        const runSec = (!isPacer && sc.cardioRaw) ? (parseTimeToSec(sc.cardioRaw) ?? '') : '';
+        const pacerLaps = (isPacer && sc.cardioRaw !== '' && sc.cardioRaw != null) ? sc.cardioRaw : '';
+        return [
+          testDateRoc, '國中', gradeNum, s.className || state.className, s.seatNo, s.studentId || '', s.name,
+          genderCode, sc.height || '', sc.weight || '',
+          fBest !== null ? Math.round(fBest) : '', jBest !== null ? Math.round(jBest) : '',
+          isNum(sc.curl) ? sc.curl : '', runSec, pacerLaps
+        ];
+      });
+      const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      triggerFileDownload(blob, `${state.year}_${state.className}_運動部體適能上傳格式.csv`, '運動部上傳格式 CSV', csv.replace(/^\uFEFF/, ''));
+    }
+
+    function renderManageStudentTable() {
+      const badge = document.getElementById('manageTargetBadge');
+      const tbody = document.getElementById('manageStudentTbody');
+      if (!state.className) {
+        badge.textContent = '尚未選擇班級';
+        tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-400">請先於上方選擇班級</td></tr>';
+        return;
+      }
+      badge.textContent = `${state.year} ｜ ${state.className} 班（共 ${state.students.length} 人）`;
+      tbody.innerHTML = state.students.map(s => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-2 font-mono font-bold">${s.seatNo}</td>
+          <td class="p-2 font-bold text-slate-800">${s.name}</td>
+          <td class="p-2">${s.gender}</td>
+          <td class="p-2">${s.age}歲</td>
+          <td class="p-2 text-right">
+            <button onclick="removeStudentLocal('${s.seatNo}')" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold px-2.5 py-1 rounded">移除</button>
+          </td>
+        </tr>`).join('');
+    }
+
+    // ==================== 工具函式 ====================
+    function openQrModal() {
+      const container = document.getElementById('qrcodeContainer');
+      container.innerHTML = '';
+      if (typeof QRCode === 'undefined') {
+        container.innerHTML = '<div class="text-xs text-slate-500 p-4">離線模式下無法產生 QR Code，請直接將此 HTML 檔案傳送給其他老師即可。</div>';
+      } else {
+        new QRCode(container, { text: window.location.href, width: 200, height: 200 });
+      }
+      document.getElementById('qrModal').classList.remove('hidden');
+    }
+    function closeQrModal() { document.getElementById('qrModal').classList.add('hidden'); }
+    function showToast(msg, isError = false) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.className = `fixed bottom-5 right-5 z-50 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg max-w-sm ${isError ? 'bg-red-600' : 'bg-slate-900'}`;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 4000);
+    }
+    function calcAge(bday, cls) {
+      if (bday) {
+        const y = parseInt(String(bday).split(/[-\/]/)[0], 10);
+        if (!isNaN(y)) {
+          const fullY = y < 1911 ? y + 1911 : y;
+          const a = new Date().getFullYear() - fullY;
+          if (a >= 12 && a <= 15) return a;
+        }
+      }
+      const ch = String(cls || '').trim()[0];
+      return ch === '8' ? 14 : (ch === '9' ? 15 : 13);
+    }
+    function isNum(v) { return v !== '' && v !== null && v !== undefined && !isNaN(Number(v)); }
+    function valOrEmpty(v) { return (v !== undefined && v !== null) ? v : ''; }
+    function getBestVal(v1, v2) {
+      const a = isNum(v1) ? Number(v1) : null, b = isNum(v2) ? Number(v2) : null;
+      return (a === null && b === null) ? null : Math.max(a ?? -9999, b ?? -9999);
+    }
+    function calcPreviewBmi(h, w, gender, age) {
+      if (!isNum(h) || !isNum(w) || Number(h) <= 0) return '';
+      const bmi = Math.round((Number(w) / Math.pow(Number(h) / 100, 2)) * 10) / 10;
+      const t = (NORMS_DATA.bmi[gender] && NORMS_DATA.bmi[gender][age]) || NORMS_DATA.bmi['男'][13];
+      let g = '適中';
+      if (bmi < t.under) g = '過輕'; else if (bmi >= t.obese) g = '肥胖'; else if (bmi >= t.over) g = '過重';
+      return `BMI ${bmi} (${g})`;
+    }
+    function evalNorm(item, val, gender, age, smallerIsBetter) {
+      if (val === null || val === undefined || isNaN(val)) return '';
+      const gTable = NORMS_DATA[item] && NORMS_DATA[item][gender];
+      const th = (gTable && gTable[age]) ? gTable[age] : (gTable ? gTable[13] : null);
+      if (!th) return '';
+      if (smallerIsBetter) {
+        if (val <= th.pr85) return '金牌'; if (val <= th.pr75) return '銀牌'; if (val <= th.pr50) return '銅牌'; if (val <= th.pr25) return '中等'; return '待加強';
+      } else {
+        if (val >= th.pr85) return '金牌'; if (val >= th.pr75) return '銀牌'; if (val >= th.pr50) return '銅牌'; if (val >= th.pr25) return '中等'; return '待加強';
+      }
+    }
+    function gradeBadge(grade) {
+      if (!grade) return '';
+      const map = { '金牌':'bg-amber-100 text-amber-800 border-amber-300', '銀牌':'bg-slate-200 text-slate-700 border-slate-300', '銅牌':'bg-orange-100 text-orange-800 border-orange-300', '中等':'bg-sky-100 text-sky-700 border-sky-200', '待加強':'bg-red-100 text-red-700 border-red-200' };
+      return `<span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded border ${map[grade] || ''}">${grade}</span>`;
+    }
+    function parseTimeToSec(str) {
+      if (!str) return null;
+      const s = String(str).trim();
+      if (s.includes(':')) { const p = s.split(':'); return (parseInt(p[0],10)||0)*60 + (parseInt(p[1],10)||0); }
+      const n = Number(s); return isNaN(n) ? null : n;
+    }
+    function formatMs(ms, withTenth) {
+      const totalSec = Math.floor(ms / 1000);
+      const min = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const sec = String(totalSec % 60).padStart(2, '0');
+      if (!withTenth) return `${min}:${sec}`;
+      return `${min}:${sec}.${Math.floor((ms % 1000) / 100)}`;
+    }
+  </script>
+</body>
+</html>
